@@ -1,0 +1,67 @@
+/* Google Docs Multi-Page View - Injected styles */
+
+/* When multi-page view is active, these styles rearrange the document
+   so pages flow horizontally instead of vertically */
+
+body.gdocs-multipage-active .kix-zoomdocumentplugin-outer {
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.gdocs-multipage-active .kix-zoomdocumentplugin-inner {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.gdocs-multipage-active .kix-paginateddocumentplugin {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.gdocs-multipage-active .kix-paginateddocumentplugin-inner {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  gap: 20px !important;
+  padding: 20px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+body.gdocs-multipage-active .kix-page {
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+}
+
+/* Column-count based sizing (set via CSS custom property) */
+body.gdocs-multipage-active .kix-page-paginated {
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+}
+
+/* Indicator badge */
+.gdocs-multipage-indicator {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background: #1a73e8;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 10000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  user-select: none;
+}
+
+.gdocs-multipage-indicator:hover {
+  transform: scale(1.05);
+  background: #1557b0;
+}
