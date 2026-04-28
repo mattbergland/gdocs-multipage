@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Page View</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="header">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="2" width="8" height="12" rx="1" fill="#1a73e8" opacity="0.9"/>
+          <rect x="12" y="2" width="8" height="12" rx="1" fill="#1a73e8" opacity="0.6"/>
+          <rect x="2" y="16" width="8" height="6" rx="1" fill="#1a73e8" opacity="0.3"/>
+          <rect x="12" y="16" width="8" height="6" rx="1" fill="#1a73e8" opacity="0.15"/>
+        </svg>
+      </div>
+      <div class="title">Multi-Page View</div>
+    </div>
+
+    <div id="not-gdocs" class="notice" style="display:none;">
+      <p>Open a Google Doc to use this extension.</p>
+    </div>
+
+    <div id="controls">
+      <div class="toggle-row">
+        <label class="toggle-label" for="toggle">Enable</label>
+        <label class="toggle-switch">
+          <input type="checkbox" id="toggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Columns</label>
+        <div class="column-options" id="column-options">
+          <button class="col-btn active" data-cols="0">Auto</button>
+          <button class="col-btn" data-cols="2">2</button>
+          <button class="col-btn" data-cols="3">3</button>
+          <button class="col-btn" data-cols="4">4</button>
+          <button class="col-btn" data-cols="5">5</button>
+          <button class="col-btn" data-cols="6">6</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">
+          Zoom
+          <span id="zoom-value" class="setting-value">100%</span>
+        </label>
+        <input type="range" id="zoom-slider" min="25" max="150" step="5" value="100" class="slider">
+      </div>
+
+      <div id="status" class="status-bar">
+        <span id="status-text">Ready</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
