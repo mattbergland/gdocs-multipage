@@ -24,8 +24,8 @@
 
   function getPageWidth() {
     const page =
-      document.querySelector(".kix-page") ||
-      document.querySelector(".kix-page-paginated");
+      document.querySelector(".kix-page-paginated") ||
+      document.querySelector(".kix-page");
     if (!page) return 816; // default US Letter width in px at 100%
     return page.offsetWidth || 816;
   }
@@ -45,16 +45,17 @@
     const containerMaxWidth = cols * scaledWidth + (cols - 1) * gap + padding;
 
     styleEl.textContent = `
+      body.gdocs-multipage-active .kix-rotatingtilemanager-content {
+        max-width: ${containerMaxWidth}px !important;
+        margin: 0 auto !important;
+      }
       body.gdocs-multipage-active .kix-paginateddocumentplugin-inner {
         max-width: ${containerMaxWidth}px !important;
         margin: 0 auto !important;
       }
       body.gdocs-multipage-active .kix-page,
       body.gdocs-multipage-active .kix-page-paginated {
-        transform: scale(${scale}) !important;
-        transform-origin: top left !important;
-        width: ${pageWidth}px !important;
-        max-width: ${pageWidth}px !important;
+        zoom: ${scale} !important;
       }
     `;
   }
