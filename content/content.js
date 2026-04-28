@@ -39,13 +39,22 @@
 
     const scale = settings.zoom / 100;
     const pageWidth = getPageWidth();
+    const gap = 20;
+    const padding = 40;
     const scaledWidth = pageWidth * scale;
+    const containerMaxWidth = cols * scaledWidth + (cols - 1) * gap + padding;
 
     styleEl.textContent = `
+      body.gdocs-multipage-active .kix-paginateddocumentplugin-inner {
+        max-width: ${containerMaxWidth}px !important;
+        margin: 0 auto !important;
+      }
       body.gdocs-multipage-active .kix-page,
       body.gdocs-multipage-active .kix-page-paginated {
         transform: scale(${scale}) !important;
         transform-origin: top left !important;
+        width: ${pageWidth}px !important;
+        max-width: ${pageWidth}px !important;
       }
     `;
   }

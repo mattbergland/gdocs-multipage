@@ -36,7 +36,6 @@ body.gdocs-multipage-active .kix-page {
   margin: 0 !important;
 }
 
-/* Column-count based sizing (set via CSS custom property) */
 body.gdocs-multipage-active .kix-page-paginated {
   flex-shrink: 0 !important;
   margin: 0 !important;
